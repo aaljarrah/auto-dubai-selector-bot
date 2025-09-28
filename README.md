@@ -83,21 +83,14 @@ Closer = more reliably selected Dubai when the anchor joins first.
 
 ---
 
-## 6) Install, build, register commands, run
+## 6) Install, build, run
 ```powershell
 npm install
 npm run build
-npm run register:commands
-```
-
-Start the bot:
-```powershell
-npm run dev
-# or
 npm start
 ```
 
-Bot will log in and wait. It won’t act until you invoke commands.
+Bot will log in and wait. On startup and on joining a new guild, the bot auto-registers its slash commands for that guild.
 
 ---
 
@@ -167,4 +160,49 @@ On Windows or Linux, a process manager keeps the bot running:
 - Automatic region is chosen from the first user who joins an empty channel and remains fixed until the channel empties again.
 - Programmatically, Automatic means `rtcRegion = null` (no manual override).
 - Dubai exists as a backend region but usually isn’t exposed in the manual override list. You’ll only see it if Automatic selects it.
+
+---
+
+## 12) Docker / Docker Compose
+
+### Docker
+```bash
+docker build -t auto-dubai-selector-bot .
+docker run -e DISCORD_TOKEN=your_token -it --rm auto-dubai-selector-bot
+```
+
+### Docker Compose
+1. Ensure `.env` contains `DISCORD_TOKEN`.
+2. Run:
+```bash
+docker compose up -d --build
+```
+
+### Publish to Docker Hub
+1. Choose an image name, e.g. `yourname/auto-dubai-selector-bot:latest`.
+2. Build and tag:
+```bash
+docker build -t yourname/auto-dubai-selector-bot:latest .
+```
+3. Login and push:
+```bash
+docker login
+docker push yourname/auto-dubai-selector-bot:latest
+```
+4. Run from Hub:
+```bash
+docker run -e DISCORD_TOKEN=your_token -it --rm yourname/auto-dubai-selector-bot:latest
+```
+
+### Using with Compose from Hub
+```yaml
+services:
+  auto-dubai-selector-bot:
+    image: yourname/auto-dubai-selector-bot:latest
+    restart: unless-stopped
+    environment:
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+```
+
+For more details and updates, see the repository documentation.
 
