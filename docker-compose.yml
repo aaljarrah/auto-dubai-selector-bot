@@ -1,0 +1,10 @@
+version: '3.8'
+services:
+  auto-dubai-selector-bot:
+    build: .
+    image: auto-dubai-selector-bot:latest
+    container_name: auto-dubai-selector-bot
+    restart: unless-stopped
+    environment:
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+
